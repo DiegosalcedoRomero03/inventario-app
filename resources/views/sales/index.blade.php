@@ -10,7 +10,7 @@
             </x-primary-button>
         </div>
         <div>
-        <div class="dark:text-white">
+        <div>
             <table id="sales-table" class="display">
                 <thead>
                     <tr>
@@ -35,38 +35,36 @@
         </div>
     </div>
     @push('scripts')
-        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.tailwindcss.js"></script>
 
         <script>
-            console.log("Cargando datatable...");
-            new DataTable("#sales-table", {
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('sales.getJsonToSales')}}",
-                columns: [
-                    {
-                        data: 'id',
-                        render: function(data) {
-                            return `<a href="{{ url('sales')}}/${data}">${data}</a>`
+            document.addEventListener('DOMContentLoaded', () => {
+                new DataTable("#sales-table", {
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('sales.getJsonToSales')}}",
+                    columns: [
+                        {
+                            data: 'id',
+                            render: function(data) {
+                                return `<a href="{{ url('sales')}}/${data}">${data}</a>`
+                            },
+                            searchable: true,
+                            orderable: true
                         },
-                        searchable: true,
-                        orderable: true
-                    },
-                    { data: 'invoice_id' },
-                    { data: 'product_name' },
-                    { data: 'quantity' },
-                    { data: 'unity_price' },
-                    { data: 'price_with_discount' },
-                    { data: 'discount' },
-                    { data: 'sale_amount' },
-                    { data: 'created_by' },
-                    { data: 'updated_by' },
-                    { data: 'created_at' },
-                    { data: 'updated_at' },
-                ]
-            })
+                        { data: 'invoice_id' },
+                        { data: 'product_name' },
+                        { data: 'quantity' },
+                        { data: 'unity_price' },
+                        { data: 'price_with_discount' },
+                        { data: 'discount' },
+                        { data: 'sale_amount' },
+                        { data: 'created_by' },
+                        { data: 'updated_by' },
+                        { data: 'created_at' },
+                        { data: 'updated_at' },
+                    ]
+                });
+            });
         </script>
     @endpush
 </x-app-layout>

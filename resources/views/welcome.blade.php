@@ -15,7 +15,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
 </head>
-<body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex flex-col items-center justify-center min-h-screen p-6 lg:p-8 relative">
+<body class="dark:bg-[#0a0a0a] text-[#1b1b18] flex flex-col items-center justify-center min-h-screen p-6 lg:p-8 relative">
 
     {{-- ✅ Header fijo en la parte superior derecha --}}
     @if (Route::has('login'))
@@ -51,7 +51,7 @@
 
     {{-- ✅ Contenido centrado --}}
     <main class="text-center mt-20">
-        <h1 class="text-3xl font-semibold">Bienvenido a {{ config('app.name', 'Laravel') }}</h1>
+        <h1 class="dark:text-[#e5e7eb] text-3xl font-semibold">Bienvenido a {{ config('app.name', 'Laravel') }}</h1>
         <p class="text-gray-600 dark:text-gray-300 mt-2">Tu gestor de inventario</p>
     </main>
 

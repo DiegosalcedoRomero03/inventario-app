@@ -29,30 +29,28 @@
     </div>
 
     @push('scripts')
-        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.tailwindcss.js"></script>
-
         <script>
-            new DataTable("#brands-table", {
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('brands.getJsonToIndex')}}",
-                columns: [
-                    {
-                        data: 'id',
-                        render: function(data) {
-                            return `<a href="{{ url('brands')}}/${data}/edit">${data}</a>`;
+            document.addEventListener('DOMContentLoaded', () => {
+                new DataTable("#brands-table", {
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('brands.getJsonToIndex')}}",
+                    columns: [
+                        {
+                            data: 'id',
+                            render: function(data) {
+                                return `<a href="{{ url('brands')}}/${data}/edit">${data}</a>`;
+                            },
+                            orderable: true,
+                            searchable: true
                         },
-                        orderable: true,
-                        searchable: true
-                    },
-                    { data: 'name' },
-                    { data: 'updated_by' },
-                    { data: 'created_at' },
-                    { data: 'updated_at' }
-                ]
-            })
+                        { data: 'name' },
+                        { data: 'updated_by' },
+                        { data: 'created_at' },
+                        { data: 'updated_at' }
+                    ]
+                });
+            });
         </script>
     @endpush
 </x-app-layout>

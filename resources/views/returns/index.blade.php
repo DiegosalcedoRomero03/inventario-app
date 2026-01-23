@@ -29,30 +29,27 @@
         </div>
     </div>
     @push('scripts')
-        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.tailwindcss.js"></script>
-
         <script>
-            new DataTable('#returns-table', {
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('returns.getJsonToSalesReturn')}}",
-                columns: [
-                    { data: 'id' },
-                    { data: 'sale_return_id' },
-                    { data: 'invoice_id' },
-                    { data: 'sale_id' },
-                    { data: 'product_name' },
-                    { data: 'quantity' },
-                    { data: 'unit_price' },
-                    { data: 'total' },
-                    { data: 'observation'},
-                    { data: 'created_by'},
-                    { data: 'created_at'},
-                ]
-
-            })
+            document.addEventListener('DOMContentLoaded', () => {
+                new DataTable('#returns-table', {
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('returns.getJsonToSalesReturn')}}",
+                    columns: [
+                        { data: 'id' },
+                        { data: 'sale_return_id' },
+                        { data: 'invoice_id' },
+                        { data: 'sale_id' },
+                        { data: 'product_name' },
+                        { data: 'quantity' },
+                        { data: 'unit_price' },
+                        { data: 'total' },
+                        { data: 'observation'},
+                        { data: 'created_by'},
+                        { data: 'created_at'},
+                    ]
+                });
+            });
         </script>
     @endpush
 </x-app-layout>

@@ -41,43 +41,34 @@
     </div>
 
     @push('scripts')
-        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
-        <script src="https://cdn.datatables.net/2.3.2/js/dataTables.tailwindcss.js"></script>
-
         <script>
-            console.log("Cargando datatable...");
-            new DataTable("#products-table", {
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('products.getJsonToProducts')}}",
-                columns: [
-                    {
-                        data: 'id',
-                        render: function(data) {
-                            return `<a href="{{ url('products')}}/${data}/edit">${data}</a>`
-                        },
-                        searchable: true,
-                        orderable: true
-                    },
-                    { data: 'name' },
-                    { data: 'brand' },
-                    { data: 'stock' },
-                    { data: 'cost' },
-                    { data: 'retencion' },
-                    { data: 'flete' },
-                    { data: 'IVA' },
-                    { data: 'cost_with_taxes' },
-                    { data: 'utility' },
-                    { data: 'price' },
-                    { data: 'price_with_discount' },
-                    { data: 'rentability' },
-                    { data: 'details' },
-                    { data: 'updated_by' },
-                    { data: 'created_at' },
-                    { data: 'updated_at' }
-                ]
-            })
+            document.addEventListener('DOMContentLoaded', () => {
+                new DataTable('#products-table', {
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('products.getJsonToProducts') }}",
+                    columns: [
+                        { data: 'id' },
+                        { data: 'name' },
+                        { data: 'brand' },
+                        { data: 'stock' },
+                        { data: 'cost' },
+                        { data: 'retencion' },
+                        { data: 'flete' },
+                        { data: 'IVA' },
+                        { data: 'cost_with_taxes' },
+                        { data: 'utility' },
+                        { data: 'price' },
+                        { data: 'price_with_discount' },
+                        { data: 'rentability' },
+                        { data: 'details' },
+                        { data: 'updated_by' },
+                        { data: 'created_at' },
+                        { data: 'updated_at' }
+                    ]
+                });
+            });
         </script>
     @endpush
+
 </x-app-layout>

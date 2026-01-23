@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,15 +15,15 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- Styles -->
-        <script src="https://cdn.tailwindcss.com"></script>
+        {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
     </head>
     <body>
-        <div class="min-h-screen dark:bg-[#0a0a0a]">
+        <div class="min-h-screen">
             @include('layouts.navigation')
 
             {{-- <!-- Page Heading -->
             @isset($header)
-                <header class="bg-white dark:bg-gray-400 shadow">
+                <header class="bg-white dark:bg-[#1a1c21] shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
@@ -32,11 +32,24 @@
 
             <!-- Page Content -->
             <main>
-                <div class="max-w-auto mx-auto p-6 bg-white dark:bg-[#1D1D22]">
+                <div class="max-w-auto mx-auto p-6 dark:bg-[#202021]">
                     {{ $slot }}
                 </div>
             </main>
         </div>
         @stack('scripts')
+        @push('script')
+            <script>
+                (function () {
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                    if (prefersDark) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                })();
+            </script>
+        @endpush
     </body>
 </html>
